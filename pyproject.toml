@@ -1,0 +1,30 @@
+[project]
+name = "causal-selection-training"
+version = "0.1.0"
+description = "Standalone model-training bundle for causal discovery algorithm selection"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "causal-learn>=0.1.3.7",
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "pandas>=2.2",
+    "pgmpy>=0.1.25",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+selection-train = "selection_training.cli:main"
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["selection_training", "selection_training.*"]
+exclude = ["config*", "data*", "docs*", "output*", "tests*"]

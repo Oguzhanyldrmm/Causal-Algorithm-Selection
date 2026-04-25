@@ -1,0 +1,58 @@
+{
+  "PC_discrete": {
+    "adapter": "selection_training.discovery.adapters.causal_learn:PCDiscreteAlgorithm",
+    "library": "causal_learn",
+    "description": "Peter-Clark algorithm for discrete/categorical data",
+    "output_graph_type": "cpdag",
+    "hyperparams": {
+      "alpha": 0.01,
+      "indep_test": "gsq",
+      "stable": true
+    }
+  },
+  "FCI": {
+    "adapter": "selection_training.discovery.adapters.causal_learn:FCIAlgorithm",
+    "library": "causal_learn",
+    "description": "Fast Causal Inference",
+    "output_graph_type": "pag",
+    "hyperparams": {
+      "alpha": 0.05,
+      "indep_test": "gsq",
+      "depth": 4
+    }
+  },
+  "HC": {
+    "adapter": "selection_training.discovery.adapters.score_based:HillClimbingAlgorithm",
+    "library": "pgmpy",
+    "description": "Hill-Climbing score-based DAG search",
+    "output_graph_type": "dag",
+    "hyperparams": {
+      "scoring_method": "bic",
+      "max_indegree": 3,
+      "max_iter": 100000,
+      "epsilon": 0.0001
+    }
+  },
+  "Tabu": {
+    "adapter": "selection_training.discovery.adapters.score_based:TabuSearchAlgorithm",
+    "library": "pgmpy",
+    "description": "Tabu search DAG structure learning",
+    "output_graph_type": "dag",
+    "hyperparams": {
+      "scoring_method": "bic",
+      "tabu_length": 100,
+      "max_indegree": 3,
+      "max_iter": 100000,
+      "epsilon": 0.0001
+    }
+  },
+  "K2": {
+    "adapter": "selection_training.discovery.adapters.score_based:K2Algorithm",
+    "library": "pgmpy",
+    "description": "K2 score-based Bayesian network structure learning",
+    "output_graph_type": "dag",
+    "hyperparams": {
+      "max_parents": 3
+    }
+  }
+}

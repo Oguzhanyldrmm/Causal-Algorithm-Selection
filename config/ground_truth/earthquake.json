@@ -1,0 +1,50 @@
+{
+  "dataset_name": "earthquake",
+  "nodes": [
+    "Burglary",
+    "Earthquake",
+    "Alarm",
+    "JohnCalls",
+    "MaryCalls"
+  ],
+  "graph_type": "dag",
+  "directed_edges": [
+    [
+      "Burglary",
+      "Alarm"
+    ],
+    [
+      "Earthquake",
+      "Alarm"
+    ],
+    [
+      "Alarm",
+      "JohnCalls"
+    ],
+    [
+      "Alarm",
+      "MaryCalls"
+    ]
+  ],
+  "undirected_edges": [],
+  "dag_edges": [
+    [
+      "Burglary",
+      "Alarm"
+    ],
+    [
+      "Earthquake",
+      "Alarm"
+    ],
+    [
+      "Alarm",
+      "JohnCalls"
+    ],
+    [
+      "Alarm",
+      "MaryCalls"
+    ]
+  ],
+  "truth_type": "exact_bn_sem",
+  "source_url": "https://www.bnlearn.com/bnrepository/earthquake/earthquake.bif.gz"
+}

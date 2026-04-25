@@ -1,0 +1,50 @@
+{
+  "dataset_name": "cancer",
+  "nodes": [
+    "Pollution",
+    "Smoker",
+    "Cancer",
+    "Xray",
+    "Dyspnoea"
+  ],
+  "graph_type": "dag",
+  "directed_edges": [
+    [
+      "Pollution",
+      "Cancer"
+    ],
+    [
+      "Smoker",
+      "Cancer"
+    ],
+    [
+      "Cancer",
+      "Xray"
+    ],
+    [
+      "Cancer",
+      "Dyspnoea"
+    ]
+  ],
+  "undirected_edges": [],
+  "dag_edges": [
+    [
+      "Pollution",
+      "Cancer"
+    ],
+    [
+      "Smoker",
+      "Cancer"
+    ],
+    [
+      "Cancer",
+      "Xray"
+    ],
+    [
+      "Cancer",
+      "Dyspnoea"
+    ]
+  ],
+  "truth_type": "exact_bn_sem",
+  "source_url": "https://www.bnlearn.com/bnrepository/cancer/cancer.bif.gz"
+}

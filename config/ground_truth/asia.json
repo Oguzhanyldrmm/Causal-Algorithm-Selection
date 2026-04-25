@@ -1,0 +1,85 @@
+{
+  "dataset_name": "asia",
+  "nodes": [
+    "asia",
+    "tub",
+    "smoke",
+    "lung",
+    "bronc",
+    "either",
+    "xray",
+    "dysp"
+  ],
+  "graph_type": "dag",
+  "directed_edges": [
+    [
+      "asia",
+      "tub"
+    ],
+    [
+      "tub",
+      "either"
+    ],
+    [
+      "smoke",
+      "lung"
+    ],
+    [
+      "smoke",
+      "bronc"
+    ],
+    [
+      "lung",
+      "either"
+    ],
+    [
+      "bronc",
+      "dysp"
+    ],
+    [
+      "either",
+      "xray"
+    ],
+    [
+      "either",
+      "dysp"
+    ]
+  ],
+  "undirected_edges": [],
+  "dag_edges": [
+    [
+      "asia",
+      "tub"
+    ],
+    [
+      "tub",
+      "either"
+    ],
+    [
+      "smoke",
+      "lung"
+    ],
+    [
+      "smoke",
+      "bronc"
+    ],
+    [
+      "lung",
+      "either"
+    ],
+    [
+      "bronc",
+      "dysp"
+    ],
+    [
+      "either",
+      "xray"
+    ],
+    [
+      "either",
+      "dysp"
+    ]
+  ],
+  "truth_type": "exact_bn_sem",
+  "source_url": "https://www.bnlearn.com/bnrepository/asia/asia.bif.gz"
+}

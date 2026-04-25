@@ -1,0 +1,23 @@
+{
+  "dataset_name": "nonlingauss",
+  "nodes": [
+    "x0_0",
+    "x1_0"
+  ],
+  "graph_type": "dag",
+  "directed_edges": [
+    [
+      "x0_0",
+      "x1_0"
+    ]
+  ],
+  "undirected_edges": [],
+  "dag_edges": [
+    [
+      "x0_0",
+      "x1_0"
+    ]
+  ],
+  "truth_type": "exact_bn_sem",
+  "source_url": "https://github.com/microsoft/csuite/releases/download/v0.1/csuite_nonlingauss.zip"
+}

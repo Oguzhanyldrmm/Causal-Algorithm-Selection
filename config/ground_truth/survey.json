@@ -1,0 +1,67 @@
+{
+  "dataset_name": "survey",
+  "nodes": [
+    "A",
+    "S",
+    "E",
+    "O",
+    "R",
+    "T"
+  ],
+  "graph_type": "dag",
+  "directed_edges": [
+    [
+      "A",
+      "E"
+    ],
+    [
+      "S",
+      "E"
+    ],
+    [
+      "E",
+      "O"
+    ],
+    [
+      "E",
+      "R"
+    ],
+    [
+      "O",
+      "T"
+    ],
+    [
+      "R",
+      "T"
+    ]
+  ],
+  "undirected_edges": [],
+  "dag_edges": [
+    [
+      "A",
+      "E"
+    ],
+    [
+      "S",
+      "E"
+    ],
+    [
+      "E",
+      "O"
+    ],
+    [
+      "E",
+      "R"
+    ],
+    [
+      "O",
+      "T"
+    ],
+    [
+      "R",
+      "T"
+    ]
+  ],
+  "truth_type": "exact_bn_sem",
+  "source_url": "https://www.bnlearn.com/bnrepository/survey/survey.bif.gz"
+}

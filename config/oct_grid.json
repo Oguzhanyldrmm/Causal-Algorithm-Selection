@@ -1,0 +1,43 @@
+{
+  "PC_discrete": {
+    "enabled": true,
+    "grid": {
+      "alpha": [0.001, 0.01, 0.05],
+      "indep_test": ["gsq", "chisq"],
+      "stable": [true]
+    }
+  },
+  "FCI": {
+    "enabled": true,
+    "grid": {
+      "alpha": [0.01, 0.05],
+      "indep_test": ["gsq"],
+      "depth": [-1, 4]
+    }
+  },
+  "HC": {
+    "enabled": true,
+    "grid": {
+      "scoring_method": ["bic", "k2"],
+      "max_indegree": [3, 4, 5],
+      "max_iter": [100000],
+      "epsilon": [0.0001]
+    }
+  },
+  "Tabu": {
+    "enabled": true,
+    "grid": {
+      "scoring_method": ["bic"],
+      "tabu_length": [50, 100, 200],
+      "max_indegree": [3, 4, 5],
+      "max_iter": [100000],
+      "epsilon": [0.0001]
+    }
+  },
+  "K2": {
+    "enabled": true,
+    "grid": {
+      "max_parents": [3, 4, 5]
+    }
+  }
+}
