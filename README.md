@@ -1,6 +1,6 @@
 # Causal Selection Training
 
-This folder isolates the algorithm-selection model training experiment from the main causal discovery pipeline.
+This repository provides a standalone, modular pipeline for benchmarking causal discovery algorithms, tuning them with OCT, and training algorithm-selection models from the resulting artifacts.
 
 The bundle is self-contained enough to be moved into a separate GitHub repository:
 
