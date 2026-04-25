@@ -111,6 +111,69 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "sample_size": 1200,
         "truth_type": "exact_bn_sem",
     },
+    "andes": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/andes/andes.bif.gz",
+        "data_path": "data/andes.csv",
+        "ground_truth_path": "config/ground_truth/andes.json",
+        "sample_size": 2500,
+        "truth_type": "exact_bn_sem",
+    },
+    "diabetes": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/diabetes/diabetes.bif.gz",
+        "data_path": "data/diabetes.csv",
+        "ground_truth_path": "config/ground_truth/diabetes.json",
+        "sample_size": 2500,
+        "truth_type": "exact_bn_sem",
+    },
+    "link": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/link/link.bif.gz",
+        "data_path": "data/link.csv",
+        "ground_truth_path": "config/ground_truth/link.json",
+        "sample_size": 2000,
+        "truth_type": "exact_bn_sem",
+    },
+    "munin_1": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/munin4/munin1.bif.gz",
+        "data_path": "data/munin_1.csv",
+        "ground_truth_path": "config/ground_truth/munin_1.json",
+        "sample_size": 2500,
+        "truth_type": "exact_bn_sem",
+    },
+    "pigs": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/pigs/pigs.bif.gz",
+        "data_path": "data/pigs.csv",
+        "ground_truth_path": "config/ground_truth/pigs.json",
+        "sample_size": 2500,
+        "truth_type": "exact_bn_sem",
+    },
+    "munin_full": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/munin/munin.bif.gz",
+        "data_path": "data/munin_full.csv",
+        "ground_truth_path": "config/ground_truth/munin_full.json",
+        "sample_size": 1500,
+        "truth_type": "exact_bn_sem",
+    },
+    "munin_2": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/munin4/munin2.bif.gz",
+        "data_path": "data/munin_2.csv",
+        "ground_truth_path": "config/ground_truth/munin_2.json",
+        "sample_size": 1500,
+        "truth_type": "exact_bn_sem",
+    },
+    "munin_3": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/munin4/munin3.bif.gz",
+        "data_path": "data/munin_3.csv",
+        "ground_truth_path": "config/ground_truth/munin_3.json",
+        "sample_size": 1500,
+        "truth_type": "exact_bn_sem",
+    },
+    "munin_4": {
+        "bif_url": "https://www.bnlearn.com/bnrepository/munin4/munin4.bif.gz",
+        "data_path": "data/munin_4.csv",
+        "ground_truth_path": "config/ground_truth/munin_4.json",
+        "sample_size": 1500,
+        "truth_type": "exact_bn_sem",
+    },
     "sachs": {
         "bif_url": "https://www.bnlearn.com/bnrepository/sachs/sachs.bif.gz",
         "data_path": "data/sachs.csv",
@@ -215,7 +278,11 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Download and materialize bnlearn benchmark assets.")
     parser.add_argument(
         "--datasets",
-        default="cancer,earthquake,asia,survey,insurance,mildew,hailfinder,water,barley,hepar2,win95pts,pathfinder_discrete,sachs",
+        default=(
+            "cancer,earthquake,asia,survey,insurance,mildew,hailfinder,water,barley,"
+            "hepar2,win95pts,pathfinder_discrete,andes,diabetes,link,munin_1,pigs,"
+            "munin_full,munin_2,munin_3,munin_4,sachs"
+        ),
         help="Comma-separated benchmark names to materialize.",
     )
     parser.add_argument("--random-seed", type=int, default=42)

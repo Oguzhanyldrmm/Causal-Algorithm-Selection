@@ -100,6 +100,16 @@ The `benchmark-run` command prints the exact manifest path it created. Reuse tha
 The reference report for the copied experiment is at `docs/discrete_pairwise_lite_report.md`.
 It is historical documentation from the source repo, so some example artifact paths inside the report still point to the original `output/...` layout.
 
+## Bundled Discrete Benchmark Split
+
+The bundled bnlearn-style discrete suite is split into training, evaluation, and external-reference sets through `config/benchmark_registry.json`.
+
+- Discrete training includes `alarm`, `child`, `insurance`, `mildew`, `hailfinder`, `water`, `barley`, `hepar2`, `win95pts`, `pathfinder_discrete`, `andes`, and `pigs`.
+- Discrete evaluation includes `cancer`, `earthquake`, `asia`, `survey`, `cat_chain`, `cat_collider`, `munin_1`, `diabetes`, `link`, `munin_full`, `munin_2`, `munin_3`, and `munin_4`.
+- External evaluation remains `sachs`, which is treated as a real-reference dataset rather than an exact-DAG training benchmark.
+
+The helper script `data/download_bnlearn_benchmark_suite.py` now covers the full official discrete bnlearn family represented by this repository layout.
+
 ## Adding New Benchmarks
 
 This repo is designed so new benchmark datasets can be added without changing the training code.
