@@ -15,6 +15,38 @@
       "depth": [-1, 4]
     }
   },
+  "GES": {
+    "enabled": true,
+    "grid": {
+      "scoring_method": ["bic", "bdeu"],
+      "min_improvement": [0.0000001, 0.000001, 0.00001]
+    }
+  },
+  "MMHC": {
+    "enabled": true,
+    "grid": {
+      "scoring_method": ["bdeu", "bic"],
+      "significance_level": [0.005, 0.01, 0.05],
+      "tabu_length": [5, 10, 50]
+    }
+  },
+  "BOSS": {
+    "enabled": true,
+    "grid": {
+      "score_func": ["bdeu"],
+      "sample_prior": [1.0, 5.0, 10.0],
+      "structure_prior": [0.5, 1.0]
+    }
+  },
+  "GRaSP": {
+    "enabled": true,
+    "grid": {
+      "score_func": ["bdeu"],
+      "sample_prior": [1.0, 5.0, 10.0],
+      "structure_prior": [0.5, 1.0],
+      "depth": [2, 3, 4]
+    }
+  },
   "HC": {
     "enabled": true,
     "grid": {

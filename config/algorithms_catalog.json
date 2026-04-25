@@ -21,6 +21,51 @@
       "depth": 4
     }
   },
+  "GES": {
+    "adapter": "selection_training.discovery.adapters.score_based:GESAlgorithm",
+    "library": "pgmpy",
+    "description": "Greedy Equivalence Search with a discrete score",
+    "output_graph_type": "dag",
+    "hyperparams": {
+      "scoring_method": "bic",
+      "min_improvement": 0.0001,
+      "use_cache": true
+    }
+  },
+  "MMHC": {
+    "adapter": "selection_training.discovery.adapters.score_based:MMHCAlgorithm",
+    "library": "pgmpy",
+    "description": "Max-Min Hill-Climbing hybrid structure learning for discrete data",
+    "output_graph_type": "dag",
+    "hyperparams": {
+      "scoring_method": "bdeu",
+      "significance_level": 0.01,
+      "tabu_length": 10
+    }
+  },
+  "BOSS": {
+    "adapter": "selection_training.discovery.adapters.causal_learn:BOSSAlgorithm",
+    "library": "causal_learn",
+    "description": "Best Order Score Search for discrete data with BDeu scoring",
+    "output_graph_type": "cpdag",
+    "hyperparams": {
+      "score_func": "bdeu",
+      "sample_prior": 1.0,
+      "structure_prior": 1.0
+    }
+  },
+  "GRaSP": {
+    "adapter": "selection_training.discovery.adapters.causal_learn:GRaSPAlgorithm",
+    "library": "causal_learn",
+    "description": "Greedy Relaxation of the Sparsest Permutation for discrete data with BDeu scoring",
+    "output_graph_type": "cpdag",
+    "hyperparams": {
+      "score_func": "bdeu",
+      "sample_prior": 1.0,
+      "structure_prior": 1.0,
+      "depth": 3
+    }
+  },
   "HC": {
     "adapter": "selection_training.discovery.adapters.score_based:HillClimbingAlgorithm",
     "library": "pgmpy",

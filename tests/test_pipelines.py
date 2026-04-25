@@ -5,9 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from selection_training.benchmarking import run_benchmark_suite_with_oct
+from selection_training.discovery.base import AlgorithmConfig
+from selection_training.discovery.factory import build_algorithm_from_config
 from selection_training.pipelines import run_retrieval_training, run_score_calibration
 from selection_training.settings import BenchmarkRunConfig, RetrievalTrainingConfig, ScoreCalibrationConfig
 
@@ -345,6 +348,82 @@ class StandaloneTrainingPipelineTests(unittest.TestCase):
             self.assertTrue((run_dir / "selected_oct_configs.json").exists())
             self.assertTrue((run_dir / "oct_ranked_results.json").exists())
             self.assertTrue((run_dir / "normalized_features.json").exists())
+
+    def test_score_based_adapters_support_ges_and_mmhc(self) -> None:
+        rng = np.random.default_rng(42)
+        size = 200
+        a = rng.integers(0, 2, size=size)
+        b = rng.integers(0, 2, size=size)
+        c = np.bitwise_xor(a, b)
+        d = np.bitwise_or(a, b)
+        df = pd.DataFrame({"A": a, "B": b, "C": c, "D": d})
+        catalog = {
+            "GES": {
+                "adapter": "selection_training.discovery.adapters.score_based:GESAlgorithm",
+            },
+            "MMHC": {
+                "adapter": "selection_training.discovery.adapters.score_based:MMHCAlgorithm",
+            },
+        }
+
+        algorithm_configs = {
+            "GES": {"scoring_method": "bic", "min_improvement": 1e-6, "use_cache": True},
+            "MMHC": {"scoring_method": "bdeu", "significance_level": 0.05, "tabu_length": 10},
+        }
+
+        for algorithm_name, hyperparams in algorithm_configs.items():
+            algorithm = build_algorithm_from_config(
+                AlgorithmConfig(name=algorithm_name, hyperparams=hyperparams),
+                catalog,
+            )
+            result = algorithm.run(df)
+            self.assertEqual(result.algorithm_name, algorithm_name)
+            self.assertEqual(result.graph_type, "dag")
+            self.assertEqual(result.adj_matrix.shape, (4, 4))
+            self.assertEqual(result.nodes, ["A", "B", "C", "D"])
+            self.assertIsInstance(result.extra_info.get("score"), float)
+
+    def test_causal_learn_permutation_adapters_support_boss_and_grasp(self) -> None:
+        rng = np.random.default_rng(7)
+        size = 200
+        a = rng.integers(0, 2, size=size)
+        b = rng.integers(0, 3, size=size)
+        c = (a + b) % 3
+        d = (2 * a + c) % 3
+        df = pd.DataFrame({"A": a, "B": b, "C": c, "D": d})
+        catalog = {
+            "BOSS": {
+                "adapter": "selection_training.discovery.adapters.causal_learn:BOSSAlgorithm",
+            },
+            "GRaSP": {
+                "adapter": "selection_training.discovery.adapters.causal_learn:GRaSPAlgorithm",
+            },
+        }
+
+        algorithm_configs = {
+            "BOSS": {"score_func": "bdeu", "sample_prior": 1.0, "structure_prior": 1.0},
+            "GRaSP": {
+                "score_func": "bdeu",
+                "sample_prior": 1.0,
+                "structure_prior": 1.0,
+                "depth": 2,
+            },
+        }
+
+        for algorithm_name, hyperparams in algorithm_configs.items():
+            algorithm = build_algorithm_from_config(
+                AlgorithmConfig(name=algorithm_name, hyperparams=hyperparams),
+                catalog,
+            )
+            result = algorithm.run(df)
+            self.assertEqual(result.algorithm_name, algorithm_name)
+            self.assertEqual(result.graph_type, "cpdag")
+            self.assertEqual(result.adj_matrix.shape, (4, 4))
+            self.assertEqual(result.nodes, ["A", "B", "C", "D"])
+            self.assertEqual(
+                result.extra_info.get("score_scale_group"),
+                "causal_learn:local_score_BDeu",
+            )
 
     def test_retrieval_training_runs_from_standalone_bundle(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

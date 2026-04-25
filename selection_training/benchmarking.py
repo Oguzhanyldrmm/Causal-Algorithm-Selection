@@ -39,7 +39,11 @@ def load_dataset(path: str, *, max_rows: int | None = None) -> pd.DataFrame:
 def _algorithm_family(algorithm_name: str) -> str:
     if algorithm_name in {"PC_discrete", "FCI"}:
         return "constraint_based"
-    if algorithm_name in {"HC", "Tabu", "K2"}:
+    if algorithm_name in {"MMHC"}:
+        return "hybrid"
+    if algorithm_name in {"BOSS", "GRaSP"}:
+        return "permutation_based"
+    if algorithm_name in {"GES", "HC", "Tabu", "K2"}:
         return "score_based"
     return "other"
 

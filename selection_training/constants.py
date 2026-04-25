@@ -41,6 +41,10 @@ ALL_FEATURE_NAMES: tuple[str, ...] = METADATA_FEATURE_NAMES + GRAPH_FEATURE_NAME
 DEFAULT_DISCRETE_ALGORITHMS: tuple[str, ...] = (
     "PC_discrete",
     "FCI",
+    "GES",
+    "MMHC",
+    "BOSS",
+    "GRaSP",
     "HC",
     "Tabu",
     "K2",

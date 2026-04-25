@@ -44,6 +44,94 @@
         "max_betweenness_centrality": 0.03
       }
     },
+    "GES": {
+      "bias": 0.01,
+      "weights": {
+        "n_samples": 0.07,
+        "n_features": -0.05,
+        "continuous_ratio": -0.01,
+        "categorical_ratio": 0.05,
+        "mean_abs_correlation": 0.06,
+        "max_abs_correlation": 0.08,
+        "graph_density": 0.02,
+        "avg_degree": 0.01,
+        "degree_gini": 0.05,
+        "avg_clustering_coefficient": 0.02,
+        "graph_diameter": -0.01,
+        "avg_shortest_path_length": -0.01,
+        "modularity": 0.03,
+        "num_connected_components": 0.04,
+        "community_size_entropy": 0.02,
+        "mean_betweenness_centrality": 0.02,
+        "max_betweenness_centrality": 0.02
+      }
+    },
+    "MMHC": {
+      "bias": 0.01,
+      "weights": {
+        "n_samples": 0.07,
+        "n_features": -0.05,
+        "continuous_ratio": -0.03,
+        "categorical_ratio": 0.06,
+        "mean_abs_correlation": 0.05,
+        "max_abs_correlation": 0.06,
+        "graph_density": 0.1,
+        "avg_degree": 0.04,
+        "degree_gini": -0.01,
+        "avg_clustering_coefficient": 0.08,
+        "graph_diameter": 0.01,
+        "avg_shortest_path_length": 0.01,
+        "modularity": 0.08,
+        "num_connected_components": 0.01,
+        "community_size_entropy": 0.01,
+        "mean_betweenness_centrality": 0.01,
+        "max_betweenness_centrality": 0.01
+      }
+    },
+    "BOSS": {
+      "bias": 0.01,
+      "weights": {
+        "n_samples": 0.08,
+        "n_features": -0.06,
+        "continuous_ratio": -0.04,
+        "categorical_ratio": 0.08,
+        "mean_abs_correlation": 0.06,
+        "max_abs_correlation": 0.07,
+        "graph_density": 0.08,
+        "avg_degree": 0.03,
+        "degree_gini": -0.01,
+        "avg_clustering_coefficient": 0.1,
+        "graph_diameter": 0.01,
+        "avg_shortest_path_length": 0.01,
+        "modularity": 0.1,
+        "num_connected_components": -0.01,
+        "community_size_entropy": -0.01,
+        "mean_betweenness_centrality": 0.0,
+        "max_betweenness_centrality": 0.0
+      }
+    },
+    "GRaSP": {
+      "bias": 0.01,
+      "weights": {
+        "n_samples": 0.07,
+        "n_features": -0.06,
+        "continuous_ratio": -0.04,
+        "categorical_ratio": 0.08,
+        "mean_abs_correlation": 0.05,
+        "max_abs_correlation": 0.06,
+        "graph_density": 0.05,
+        "avg_degree": 0.02,
+        "degree_gini": 0.02,
+        "avg_clustering_coefficient": 0.08,
+        "graph_diameter": 0.01,
+        "avg_shortest_path_length": 0.01,
+        "modularity": 0.09,
+        "num_connected_components": 0.0,
+        "community_size_entropy": 0.01,
+        "mean_betweenness_centrality": 0.01,
+        "max_betweenness_centrality": 0.01
+      }
+    },
     "HC": {
       "bias": 0.0,
       "weights": {

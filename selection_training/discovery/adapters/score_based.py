@@ -6,7 +6,7 @@ import pandas as pd
 from ..base import BaseDiscoveryAlgorithm, CausalGraphResult
 
 try:
-    from pgmpy.estimators import HillClimbSearch
+    from pgmpy.estimators import GES, HillClimbSearch, MmhcEstimator
     try:
         from pgmpy.estimators import BDeuScore, BicScore, K2Score
     except ImportError:  # pragma: no cover
@@ -87,11 +87,35 @@ def _run_budgeted_search(
     return best_model, search_rounds
 
 
-def _make_scoring_fn(df_discrete: pd.DataFrame, scoring_method: str):
-    if scoring_method == "k2":
+def _normalize_scoring_method_name(scoring_method: str) -> str:
+    normalized = str(scoring_method).strip().lower()
+    if normalized in {"bic", "bic-d"}:
+        return "bic"
+    if normalized == "bdeu":
+        return "bdeu"
+    if normalized == "k2":
+        return "k2"
+    raise ValueError(
+        f"Unsupported scoring_method={scoring_method!r}. Expected one of: bic, bic-d, bdeu, k2."
+    )
+
+
+def _make_scoring_fn(
+    df_discrete: pd.DataFrame,
+    scoring_method: str,
+    *,
+    equivalent_sample_size: float | None = None,
+):
+    normalized = _normalize_scoring_method_name(scoring_method)
+    if normalized == "k2":
         return K2Score(df_discrete)
-    if scoring_method == "bdeu":
-        return BDeuScore(df_discrete)
+    if normalized == "bdeu":
+        if equivalent_sample_size is None:
+            equivalent_sample_size = 10.0
+        try:
+            return BDeuScore(df_discrete, equivalent_sample_size=float(equivalent_sample_size))
+        except TypeError:  # pragma: no cover - compatibility for older pgmpy releases
+            return BDeuScore(df_discrete)
     return BicScore(df_discrete)
 
 
@@ -99,8 +123,12 @@ class HillClimbingAlgorithm(BaseDiscoveryAlgorithm):
     def run(self, df: pd.DataFrame) -> CausalGraphResult:
         df_discrete = _discretize_dataframe(df)
         search = HillClimbSearch(df_discrete)
-        scoring_method = str(self.hyperparams.get("scoring_method", "bic"))
-        scoring_fn = _make_scoring_fn(df_discrete, scoring_method)
+        scoring_method = _normalize_scoring_method_name(self.hyperparams.get("scoring_method", "bic"))
+        scoring_fn = _make_scoring_fn(
+            df_discrete,
+            scoring_method,
+            equivalent_sample_size=self.hyperparams.get("equivalent_sample_size"),
+        )
         best_model, search_rounds = _run_budgeted_search(
             search,
             scoring_fn,
@@ -126,8 +154,12 @@ class TabuSearchAlgorithm(BaseDiscoveryAlgorithm):
     def run(self, df: pd.DataFrame) -> CausalGraphResult:
         df_discrete = _discretize_dataframe(df)
         search = HillClimbSearch(df_discrete)
-        scoring_method = str(self.hyperparams.get("scoring_method", "bic"))
-        scoring_fn = _make_scoring_fn(df_discrete, scoring_method)
+        scoring_method = _normalize_scoring_method_name(self.hyperparams.get("scoring_method", "bic"))
+        scoring_fn = _make_scoring_fn(
+            df_discrete,
+            scoring_method,
+            equivalent_sample_size=self.hyperparams.get("equivalent_sample_size"),
+        )
         best_model, search_rounds = _run_budgeted_search(
             search,
             scoring_fn,
@@ -167,6 +199,65 @@ class K2Algorithm(BaseDiscoveryAlgorithm):
             extra_info={
                 **dict(self.hyperparams),
                 "score_scale_group": "pgmpy:k2",
+                "score": float(scoring_fn.score(best_model)),
+            },
+        )
+
+
+class GESAlgorithm(BaseDiscoveryAlgorithm):
+    def run(self, df: pd.DataFrame) -> CausalGraphResult:
+        df_discrete = _discretize_dataframe(df)
+        scoring_method = _normalize_scoring_method_name(self.hyperparams.get("scoring_method", "bic"))
+        scoring_fn = _make_scoring_fn(
+            df_discrete,
+            scoring_method,
+            equivalent_sample_size=self.hyperparams.get("equivalent_sample_size"),
+        )
+        search = GES(
+            df_discrete,
+            use_cache=bool(self.hyperparams.get("use_cache", True)),
+        )
+        best_model = search.estimate(
+            scoring_method=scoring_fn,
+            min_improvement=float(self.hyperparams.get("min_improvement", 1e-6)),
+            debug=False,
+        )
+        return CausalGraphResult(
+            algorithm_name=self.name,
+            adj_matrix=_pgmpy_dag_to_adj_matrix(best_model, list(df.columns)),
+            nodes=list(df.columns),
+            graph_type="dag",
+            extra_info={
+                **dict(self.hyperparams),
+                "score_scale_group": f"pgmpy:{scoring_method}",
+                "score": float(scoring_fn.score(best_model)),
+            },
+        )
+
+
+class MMHCAlgorithm(BaseDiscoveryAlgorithm):
+    def run(self, df: pd.DataFrame) -> CausalGraphResult:
+        df_discrete = _discretize_dataframe(df)
+        scoring_method = _normalize_scoring_method_name(self.hyperparams.get("scoring_method", "bdeu"))
+        scoring_fn = _make_scoring_fn(
+            df_discrete,
+            scoring_method,
+            equivalent_sample_size=self.hyperparams.get("equivalent_sample_size"),
+        )
+        search = MmhcEstimator(df_discrete)
+        best_model = search.estimate(
+            scoring_method=scoring_fn,
+            tabu_length=int(self.hyperparams.get("tabu_length", 10)),
+            significance_level=float(self.hyperparams.get("significance_level", 0.01)),
+        )
+        return CausalGraphResult(
+            algorithm_name=self.name,
+            adj_matrix=_pgmpy_dag_to_adj_matrix(best_model, list(df.columns)),
+            nodes=list(df.columns),
+            graph_type="dag",
+            extra_info={
+                **dict(self.hyperparams),
+                "score_scale_group": f"pgmpy:{scoring_method}",
                 "score": float(scoring_fn.score(best_model)),
             },
         )
