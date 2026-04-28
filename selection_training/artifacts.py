@@ -12,12 +12,31 @@ from .metrics import assign_rank_column, rank_scores
 from .registry import BenchmarkRegistryRecord, infer_project_root, resolve_bundle_path
 
 
+def _resolve_manifest_run_path(path_value: str, *, manifest_path: str) -> Path:
+    path = Path(path_value)
+    if path.is_absolute():
+        return path.resolve()
+
+    manifest_file = Path(manifest_path).resolve()
+    initial_root = infer_project_root(manifest_path)
+    candidate_roots: list[Path] = [initial_root]
+    for parent in manifest_file.parents:
+        if parent not in candidate_roots:
+            candidate_roots.append(parent)
+
+    for candidate_root in candidate_roots:
+        candidate = (candidate_root / path).resolve()
+        if candidate.exists():
+            return candidate
+
+    return resolve_bundle_path(path_value, project_root=initial_root)
+
+
 def load_existing_output_manifest(manifest_path: str) -> dict[str, str]:
-    project_root = infer_project_root(manifest_path)
     payload = json.loads(Path(manifest_path).read_text())
     if isinstance(payload, dict):
         return {
-            str(key): str(resolve_bundle_path(str(value), project_root=project_root))
+            str(key): str(_resolve_manifest_run_path(str(value), manifest_path=manifest_path))
             for key, value in payload.items()
         }
     if isinstance(payload, list):
@@ -26,7 +45,7 @@ def load_existing_output_manifest(manifest_path: str) -> dict[str, str]:
             record = dict(item)
             run_path = record.get("output_root") or record.get("output_dir")
             manifest[str(record["dataset_name"])] = str(
-                resolve_bundle_path(str(run_path), project_root=project_root)
+                _resolve_manifest_run_path(str(run_path), manifest_path=manifest_path)
             )
         return manifest
     raise ValueError(f"Unsupported existing output manifest format: {manifest_path}")
