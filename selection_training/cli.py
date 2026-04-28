@@ -9,8 +9,9 @@ from .constants import (
     DEFAULT_PAIRWISE_LITE_FEATURE_NAMES,
     DEFAULT_POOLED_FEATURE_NAMES,
 )
+from .prediction import run_prediction
 from .pipelines import run_retrieval_training, run_score_calibration
-from .settings import BenchmarkRunConfig, RetrievalTrainingConfig, ScoreCalibrationConfig
+from .settings import BenchmarkRunConfig, PredictionConfig, RetrievalTrainingConfig, ScoreCalibrationConfig
 
 
 def _parse_csv_arg(value: str | None) -> tuple[str, ...] | None:
@@ -90,14 +91,30 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_parser.add_argument("--oct-predictor-max-iter", type=int, default=200)
     benchmark_parser.add_argument("--oct-parallelism", type=int, default=None)
     benchmark_parser.add_argument("--oct-sparsity-lambda", type=float, default=0.0)
+
+    prediction_parser = subparsers.add_parser(
+        "predict-ranking",
+        help="Predict a ranked algorithm recommendation for a new dataset using a trained selector artifact.",
+    )
+    prediction_parser.add_argument("--data", required=True, help="Path to the dataset CSV file.")
+    prediction_parser.add_argument("--model", required=True, help="Path to a trained model JSON artifact.")
+    prediction_parser.add_argument("--output-root", default="runs/predictions")
+    prediction_parser.add_argument("--dataset-name", default=None)
+    prediction_parser.add_argument("--algorithms", default=None)
+    prediction_parser.add_argument("--manual-score-profile", default="v3_1_combined")
+    prediction_parser.add_argument("--score-profiles", default="config/algorithm_score_profiles.json")
+    prediction_parser.add_argument("--max-rows", type=int, default=None)
+    prediction_parser.add_argument("--top-k", type=int, default=3)
+    prediction_parser.add_argument("--correlation-threshold", type=float, default=0.30)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
-    selected_benchmarks = _parse_csv_arg(args.benchmarks)
-    selected_algorithms = _parse_csv_arg(args.algorithms) or DEFAULT_DISCRETE_ALGORITHMS
+    selected_benchmarks = _parse_csv_arg(getattr(args, "benchmarks", None))
+    parsed_algorithms = _parse_csv_arg(getattr(args, "algorithms", None))
+    selected_algorithms = parsed_algorithms or DEFAULT_DISCRETE_ALGORITHMS
     require_complete_algorithm_coverage = not bool(getattr(args, "allow_incomplete_coverage", False))
 
     if args.command == "benchmark-run":
@@ -142,6 +159,24 @@ def main(argv: Sequence[str] | None = None) -> None:
                 elastic_net_alpha=args.elastic_net_alpha,
                 elastic_net_l1_ratio=args.elastic_net_l1_ratio,
                 elastic_net_max_iter=args.elastic_net_max_iter,
+            )
+        )
+        print(result["output_dir"])
+        return
+
+    if args.command == "predict-ranking":
+        result = run_prediction(
+            PredictionConfig(
+                data_path=args.data,
+                model_path=args.model,
+                output_root=args.output_root,
+                dataset_name=args.dataset_name,
+                selected_algorithms=parsed_algorithms,
+                manual_score_profile=args.manual_score_profile,
+                score_profiles_path=args.score_profiles,
+                max_rows=args.max_rows,
+                top_k=args.top_k,
+                correlation_threshold=args.correlation_threshold,
             )
         )
         print(result["output_dir"])

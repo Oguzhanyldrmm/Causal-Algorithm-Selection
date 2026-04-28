@@ -45,6 +45,20 @@ class RetrievalTrainingConfig(BaseTrainingConfig):
 
 
 @dataclass
+class PredictionConfig:
+    data_path: str
+    model_path: str
+    output_root: str = "runs/predictions"
+    dataset_name: str | None = None
+    selected_algorithms: Sequence[str] | None = None
+    manual_score_profile: str = "v3_1_combined"
+    score_profiles_path: str = "config/algorithm_score_profiles.json"
+    max_rows: int | None = None
+    top_k: int = 3
+    correlation_threshold: float = 0.30
+
+
+@dataclass
 class BenchmarkRunConfig:
     registry_path: str = "config/benchmark_registry.json"
     output_root: str = "runs/benchmark_runs"

@@ -16,6 +16,11 @@ NORMALIZED_FEATURE_NAMES: tuple[str, ...] = tuple(
 )
 
 
+def _sigmoid(values: np.ndarray) -> np.ndarray:
+    clipped = np.clip(values.astype(float), -500.0, 500.0)
+    return 1.0 / (1.0 + np.exp(-clipped))
+
+
 def feature_dict_from_rows(dataset_rows: pd.DataFrame) -> dict[str, float]:
     first_row = dataset_rows.iloc[0]
     feature_values: dict[str, float] = {}
@@ -317,23 +322,25 @@ def predict_top3_classifier(
     algorithm_names: Sequence[str],
     feature_names: Sequence[str],
 ) -> pd.DataFrame:
-    if model is None:
-        constant_prediction = float(model_payload.get("constant_prediction", 1))
-        predicted = dataset_rows.copy()
-        predicted["top3_classifier_score"] = constant_prediction
-        return rank_scores(
-            predicted,
-            score_column="top3_classifier_score",
-            rank_column="top3_classifier_rank",
-        )
-
-    x, _ = algorithm_block_design(
+    x, column_names = algorithm_block_design(
         dataset_rows,
         feature_names=feature_names,
         algorithm_names=algorithm_names,
     )
     predicted = dataset_rows.copy()
-    predicted["top3_classifier_score"] = model.predict_proba(x)[:, 1]
+    if model is not None:
+        predicted["top3_classifier_score"] = model.predict_proba(x)[:, 1]
+    else:
+        coefficient_map = dict(model_payload.get("coefficients", {}))
+        if coefficient_map:
+            coefficients = np.asarray(
+                [float(coefficient_map.get(column_name, 0.0)) for column_name in column_names],
+                dtype=float,
+            )
+            predicted["top3_classifier_score"] = _sigmoid(x @ coefficients)
+        else:
+            constant_prediction = float(model_payload.get("constant_prediction", 1.0))
+            predicted["top3_classifier_score"] = constant_prediction
     return rank_scores(
         predicted,
         score_column="top3_classifier_score",
@@ -470,10 +477,23 @@ def predict_pairwise_linear_ranking(
 ) -> pd.DataFrame:
     predicted = dataset_rows.copy()
     if model is None:
-        predicted[score_column] = 0.0
-        return rank_scores(predicted, score_column=score_column, rank_column=rank_column)
+        coefficient_map = dict(model_payload.get("coefficients", {}))
+        if not coefficient_map:
+            predicted[score_column] = float(model_payload.get("constant_prediction", 0.0))
+            return rank_scores(predicted, score_column=score_column, rank_column=rank_column)
+    else:
+        bias_columns = [f"bias__{algorithm_name}" for algorithm_name in algorithm_names]
+        feature_columns = [
+            f"{algorithm_name}__{feature_name}"
+            for algorithm_name in algorithm_names
+            for feature_name in feature_names
+        ]
+        column_names = bias_columns + feature_columns
+        coefficient_map = {
+            column_name: float(coefficient)
+            for column_name, coefficient in zip(column_names, model.coef_[0], strict=True)
+        }
 
-    coefficient_map = dict(model_payload.get("coefficients", {}))
     scores: list[float] = []
     for _, row in predicted.iterrows():
         algorithm_name = str(row["algorithm_name"])
