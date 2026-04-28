@@ -81,7 +81,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "diabetes",
@@ -93,7 +93,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "link",
@@ -105,7 +105,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "munin_full",
@@ -117,7 +117,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "munin_2",
@@ -129,7 +129,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "munin_3",
@@ -141,7 +141,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "munin_4",
@@ -153,7 +153,7 @@
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
     "enabled_for_discrete_train": false,
-    "enabled_for_discrete_eval": true
+    "enabled_for_discrete_eval": false
   },
   {
     "dataset_name": "pathfinder_discrete",
@@ -176,7 +176,7 @@
     "observational_only": true,
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
-    "enabled_for_discrete_train": true,
+    "enabled_for_discrete_train": false,
     "enabled_for_discrete_eval": false
   },
   {
@@ -296,7 +296,7 @@
     "observational_only": true,
     "enabled_for_calibration": true,
     "enabled_for_external_eval": false,
-    "enabled_for_discrete_train": true,
+    "enabled_for_discrete_train": false,
     "enabled_for_discrete_eval": false
   },
   {

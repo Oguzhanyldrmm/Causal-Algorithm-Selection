@@ -1,0 +1,38 @@
+{
+  "PC_discrete": {
+    "enabled": true,
+    "grid": {}
+  },
+  "FCI": {
+    "enabled": true,
+    "grid": {}
+  },
+  "GES": {
+    "enabled": true,
+    "grid": {}
+  },
+  "MMHC": {
+    "enabled": false,
+    "grid": {}
+  },
+  "BOSS": {
+    "enabled": false,
+    "grid": {}
+  },
+  "GRaSP": {
+    "enabled": false,
+    "grid": {}
+  },
+  "HC": {
+    "enabled": true,
+    "grid": {}
+  },
+  "Tabu": {
+    "enabled": true,
+    "grid": {}
+  },
+  "K2": {
+    "enabled": true,
+    "grid": {}
+  }
+}
